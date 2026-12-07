@@ -53,3 +53,5 @@ bash scripts/build-pages-pdf.sh
 ## 롤백과 운영 주의
 
 이 설정 변경은 `Dockerfile`, `deploy/compose.yaml`, Caddy 또는 OCI 서버를 수정하지 않습니다. 전환 후 PDF 화면이 기대와 다르면 이 PR의 Pages 워크플로 변경을 되돌릴 수 있습니다. Git 히스토리에는 이전 버전이 남습니다.
+
+PDF 문구를 바꿀 때는 [PDF 갱신 기록](PDF_REFRESH.md)의 기준 PDF와 스크립트를 사용하고, 두 배포 사본이 같은지 확인합니다. 예전 `portfolio.dc.html`을 다시 인쇄해 현재 PDF를 덮어쓰지 않습니다.

@@ -22,6 +22,9 @@ function Hero() {
             </div>
             <p className="headline">{hero.headline[0]}<br /><em>{hero.headline[1]}</em> {hero.headline[2]}</p>
             <Rich as="p" className="intro" html={hero.intro} />
+            <ul className="hero-metrics" aria-label="프로젝트별 주요 경험">
+              {hero.metrics.map((item) => <li key={item.label}><a href={item.href}><strong>{item.value}</strong><span>{item.label}</span></a></li>)}
+            </ul>
             <div className="cta">
               <SectionLink to="projects" className="btn btn-dark">프로젝트 살펴보기 <span aria-hidden="true">↓</span></SectionLink>
               <Ext href={profile.pdf} className="btn btn-line">PDF로 보기</Ext>

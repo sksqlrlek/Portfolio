@@ -22,8 +22,15 @@ export const stages = {
 };
 
 export const hero = {
-  headline: ['문제의 원인을 끝까지 파고들고,', '분석·설계부터 직접', '하는 개발자입니다'],
-  intro: 'Java·Spring을 중심으로 사용자 요청부터 데이터 처리까지의 흐름을 이해하며 구현합니다. 기능의 완성도뿐 아니라 <b>유지보수성과 안정성</b>을 함께 고려하고, 새로운 기술을 학습해 적용한 뒤 테스트로 검증합니다. 팀의 피드백을 적극적으로 수용하고, 맡은 기능은 책임감 있게 완성합니다.',
+  headline: ['화면에서 서버까지,', '서비스의 흐름을', '설계합니다.'],
+  intro: 'Java·Spring을 중심으로 사용자 요청부터 데이터 처리까지의 흐름을 이해하며 구현합니다. 기능의 완성도뿐 아니라 <b>유지보수성과 안정성</b>을 함께 고려하고, 새로운 기술을 학습해 적용한 뒤 테스트로 검증합니다. 4인 팀의 AA로 <b>19장의 협업 가이드</b>를 작성하고, 공통 응답·예외 처리·Git 규칙을 정했습니다.',
+  // 프로젝트별 근거를 구분합니다. PR: 2026-11-11, 자동화 검증: 2026-12-01 CI.
+  metrics: [
+    { value: '136개', label: 'MyCrewSoft PR', href: '#project/crew/build' },
+    { value: '941개', label: 'N°BLACK 자동화 검증', href: '#project/noblack/test' },
+    { value: '1개', label: '운영 중인 서비스', href: '#project/noblack/deploy' },
+    { value: '19장', label: 'AA 협업 가이드', href: '#project/crew/build' },
+  ],
   // 첫 화면 오른쪽 목록: 흐름 순서의 근거. 누르면 해당 프로젝트 상세의 그 단계로 이동합니다.
   proofs: [
     { stage: 'an', icon: 'doc', title: '문서와 ERD를 먼저 씁니다', stageText: '분석 · 설계', project: 'MyCrewSoft', desc: '요구사항 정의·유스케이스부터 ERD 3종, 시퀀스 다이어그램까지 직접 작성', href: '#project/crew/analysis' },

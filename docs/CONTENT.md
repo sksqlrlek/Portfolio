@@ -36,7 +36,12 @@ MyCrewSoft의 구현 화면 네 장은 설계 산출물 목록에서 상세 상�
 - `admin-publish.webp`는 N°BLACK PR #116(공개 전 변경 목록) 배포 뒤 2026-11-16 운영 관리자에서 같은 제품으로 찍었습니다. 확인 창을 띄우려면 수정 내용이 임시저장돼서, 예시 수정 2가지(제품 소개 문구, 사이즈 안내)를 임시저장해 캡처한 뒤 공개하지 않고 공개 중인 10번째 버전으로 되돌렸습니다. 제품에는 임시저장 버리기 기능이 없어 공개본과 같은 내용의 임시저장본과 변경 기록이 남았고, 고객 화면은 바뀌지 않았습니다.
 - `admin-before-after.webp`의 왼쪽(개선 전 '제품 추가' 첫 화면)은 개선 전 코드(N°BLACK `3bfa741`)의 프론트엔드를 로컬에서 띄워 2026-11-16에 캡처했습니다. 새 제품 화면이라 입력값은 비어 있고, 카테고리 목록만 운영 공개 API 값을 넣었습니다. 운영 서버에는 공개 조회 요청만 보냈습니다. 오른쪽과 같은 '제품 추가' 첫 화면끼리 비교합니다. 콘텐츠 탭은 개선 전후 입력 칸 수가 같아 비교 이미지로 쓰지 않았습니다. 두 화면 모두 입력 영역만 잘라 키우고, 차이를 번호 상자로 표시했습니다(오른쪽은 아래 저장 막대가 겹치지 않게 그 위까지만 자름).
 - N°BLACK ERD(`public/assets/noblack-diagrams/erd.png`)는 N°BLACK 저장소의 DB 마이그레이션(V3~V7) 최종 스키마로 컬럼·키·타입을 옮겨 그렸습니다. 콘텐츠·버전·파일 주요 테이블 10개만 담았고, 안내 글과 제품을 잇는 `guide_revision_product`, 관리자·감사 기록·판매 링크·QR 설명서 테이블은 뺐습니다.
-- N°BLACK 테스트 수(Playwright 757 · JUnit 152)는 2026-11-16 main CI 실행 기록(브라우저 검사는 API를 흉내 낸 환경, 서버 테스트만 PostgreSQL 18 사용), 메모리 한도는 `docker-compose.prod.yml`, 운영 제품 9개의 MY ROOM 자리(침대 5 · 소파 4)는 2026-11-16 공개 제품 API 기준입니다.
+- N°BLACK 자동화 검증 수는 2026-12-01 CI 기준 Playwright 779개와 JUnit 162개, 합계 941개입니다. 근거: https://github.com/sksqlrlek/noblack/actions/runs/46582686173 및 https://github.com/sksqlrlek/noblack/actions/runs/46583690634. Playwright는 주로 대체 API를 사용하며 화면 크기·입력 방식에 따른 반복 사례와 순수 함수 검사를 포함합니다. 서로 다른 기능 수나 테스트 커버리지 비율을 의미하지 않습니다.
+- 메모리 한도는 `docker-compose.prod.yml`, 운영 제품 9개의 MY ROOM 자리(침대 5 · 소파 4)는 2026-11-16 공개 제품 API 기준입니다.
+- 첫 화면의 PR 136개는 MyCrewSoft 본인 작성 PR(백엔드 72 · 프론트엔드 64, 2026-11-11 기준)이며, 전체 프로젝트 합계가 아닙니다. 협업 가이드는 MyCrewSoft의 19장 기준입니다.
+- API 표는 myCrewSoft/mycrew-backend의 커밋 2445e93978771c677b2d6b32d5418cf304e7e803에 있는 MtngController, MtngMomController, NotificationController, DashboardWidgetController, SearchController, ReservationController의 매핑을 기준으로 정정했습니다. 위젯은 실제 예시인 /dashboard/widgets/attendance를 쓰며, 예약 경로는 단수 /reservation입니다.
 - 연락처 이메일은 PDF와 같은 `sksqlrlek@gmail.com`으로 통일했습니다.
 - 예전 화면에서 쓰던 `public/resume.html`은 지금 사이트에서 링크하지 않지만 지우지 않고 남겨 두었습니다. PDF 쪽 이미지(`public/assets/portfolio-pages/`)는 쓰지 않아 지웠습니다(git 기록에 남아 있음).
 - `public/assets/noblack-readme.md`는 링크하지 않는 비공개 저장소 README 사본인데 주소로 열려서 지웠습니다.
+
+- 공유 이미지 `public/og-image.png`도 현재 첫 화면 슬로건으로 맞췄습니다. `scripts/generate-og-image.mjs`는 `src/site-data.js`의 소개 문구와 로컬 글꼴·사진으로 1200×630 이미지를 생성하므로 문구를 다시 바꿀 때 같은 소스에서 갱신할 수 있습니다. Playwright가 설치된 환경에서 `node scripts/generate-og-image.mjs`로 실행합니다.

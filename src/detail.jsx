@@ -115,8 +115,8 @@ function Block({ b, onZoom }) {
               <div><dt>상황</dt><dd><Rich html={c.situation} /></dd></div>
               <div><dt>기대 결과</dt><dd><Rich html={c.expect} /></dd></div>
               <div><dt>검증 방법</dt><dd><Rich html={c.how} /></dd></div>
+              <div className="ck-proof"><dt>보여 주는 것</dt><dd><Rich html={c.proof} /></dd></div>
             </dl>
-            <p className="ck-proof"><span>보여 주는 것</span><Rich html={c.proof} /></p>
           </li>
         ))}
       </ol>

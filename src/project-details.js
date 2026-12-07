@@ -90,10 +90,10 @@ const crew = {
             ['POST', '<code>/api/meetings</code>', '회의 생성'],
             ['GET', '<code>/api/meetings/{mtngId}/minutes</code>', '회의록 조회 (AI 자동 생성)'],
             ['PUT', '<code>/api/meetings/{mtngId}/minutes</code>', 'AI 생성 회의록 수정'],
-            ['POST', '<code>/api/dashboard/widgets/{type}</code>', '위젯별 독립 데이터 조회'],
-            ['POST', '<code>/api/search?keyword=</code>', '6개 도메인 통합검색'],
-            ['PUT', '<code>/api/notifications/subscribe</code>', 'SSE 실시간 알림 구독'],
-            ['DEL', '<code>/api/reservations/{id}</code>', '회의실 예약 취소'],
+            ['GET', '<code>/api/dashboard/widgets/attendance</code>', '근태 위젯 조회 (위젯별 GET 경로 제공)'],
+            ['GET', '<code>/api/search?keyword=</code>', '6개 도메인 통합검색'],
+            ['GET', '<code>/api/notifications/subscribe</code>', 'SSE 실시간 알림 구독'],
+            ['DELETE', '<code>/api/reservation/{rsrvId}</code>', '회의실 예약 삭제'],
           ] },
         ] },
       ],
@@ -400,7 +400,8 @@ const noblack = {
     {
       id: 'test', stage: 'te', title: '콘텐츠 공개·동시 수정·파일 삭제의 안전성을 검증했습니다',
       blocks: [
-        { t: 'p', html: '운영하며 생길 수 있는 문제를 먼저 정하고, 그 문제를 시나리오로 만든 테스트 코드를 작성했습니다. PR마다 CI가 서버 테스트(JUnit) 152개는 운영과 같은 PostgreSQL 18을 띄워 실행하고, 브라우저 검사(Playwright) 757개는 API를 흉내 낸 환경에서 화면 동작을 확인합니다. 하나라도 실패하면 배포를 멈춥니다(2026.11 기준).' },
+        { t: 'p', html: '운영하며 생길 수 있는 문제를 먼저 정하고, 그 문제를 시나리오로 만든 테스트 코드를 작성했습니다. 2026.12.01 CI 기준 자동화 검증은 <b>총 941개</b>입니다. 서버 테스트(JUnit) 162개는 별도 PostgreSQL 18을 사용하고, Playwright 검사 779개는 주로 대체 API 환경에서 화면 동작을 확인합니다. 하나라도 실패하면 배포를 멈춥니다.' },
+        { t: 'p', html: 'Playwright 검사는 구매 흐름, 관리자 게시·파일 관리, 게임 조작, 반응형 화면 등을 다룹니다. 같은 기능을 화면 크기·입력 방식별로 반복 검사한 사례와 순수 함수 검사도 포함하며, 779개의 서로 다른 기능을 뜻하지 않습니다.' },
         { t: 'checks', items: [
           {
             title: '수정 중인 내용이 고객에게 먼저 보이지 않는다',

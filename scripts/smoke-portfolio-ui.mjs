@@ -14,9 +14,10 @@ try {
   if (!home?.ok()) throw new Error('Homepage returned HTTP ' + home?.status());
 
   await page.locator('#hero-name').waitFor({ state: 'visible', timeout: 15000 });
-  if (!(await page.locator('.headline').innerText()).includes('문제의 원인을')) {
+  if (!(await page.locator('.headline').innerText()).includes('화면에서 서버까지,')) {
     throw new Error('Hero headline did not render');
   }
+  if (await page.locator('.hero-metrics li').count() !== 4) throw new Error('Expected four scoped experience metrics');
   for (const id of ['projects', 'trouble', 'skills', 'career', 'contact']) {
     await page.locator('#' + id).waitFor({ state: 'attached' });
   }

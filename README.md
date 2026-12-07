@@ -88,3 +88,7 @@ docker compose up -d --build
 - [OCI 개발자 소개 사이트](https://jaehoon93.duckdns.org/): 기존 React/Vite 코드와 Docker CI/CD로 배포
 - [GitHub Pages PDF 포트폴리오](https://sksqlrlek.github.io/Portfolio/): `legacy-pdf/index.html` 및 `portfolio.pdf`를 정적 게시
 - 자세한 구성 및 PDF 교체 방법은 [두 사이트 배포 가이드](docs/DUAL-DEPLOYMENT.md)를 참고하세요.
+
+## PDF 문구 편집
+
+현재 28쪽 PDF의 편집·재생성 방법은 [PDF 갱신 기록](docs/PDF_REFRESH.md)을 참고하세요. `portfolio.dc.html`은 N°BLACK 추가 전의 예전 내보내기이며 최신 PDF 전체 원본이 아닙니다.

@@ -185,7 +185,9 @@ function CaseCard({ c, index, onZoom }) {
         {c.learned && <div><dt>배운 점</dt><dd>{c.learned}</dd></div>}
       </dl>
       {c.result && <p className="res"><span>결과</span><b>{c.result}</b>{c.resultNote && <small>{c.resultNote}</small>}</p>}
-      {c.image && <figure className="case-fig"><Zoomable img={c.image} onZoom={onZoom} /><figcaption>{c.image.caption}</figcaption></figure>}
+      {(c.images || (c.image ? [c.image] : [])).map((img) => (
+        <figure key={img.src} className="case-fig"><Zoomable img={img} onZoom={onZoom} /><figcaption>{img.caption}</figcaption></figure>
+      ))}
     </article>
   );
 }

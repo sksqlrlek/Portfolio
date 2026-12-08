@@ -12,9 +12,10 @@ const crew = {
   id: 'crew',
   name: 'MyCrewSoft',
   badge: { type: 'main', text: '메인 프로젝트' },
-  meta: ['2026.05 — 2026.06 · 8주', '4인 팀 · 교육과정 프로젝트'],
+  meta: ['2026.05 – 2026.06 · 8주', '4인 팀 · 교육과정 프로젝트'],
   lead: '회의·메신저·일정·결재를 한곳에 모은 <b>통합 그룹웨어</b>입니다. 화상회의가 끝나면 AI가 회의록 초안을 만들고, 담당자 검토를 거쳐 전자결재로 이어집니다.',
   actions: [
+    { label: 'GitHub 저장소', href: 'https://github.com/myCrewSoft' },
     { label: '내 PR 136개', href: orgPrs('myCrewSoft'), title: '내가 작성한 PR (백엔드 72 · 프론트엔드 64)' },
   ],
   shot: { src: '/assets/crew-dashboard.webp', w: 1680, h: 980, url: 'mycrewsoft / dashboard', alt: 'MyCrewSoft 대시보드. 근태·전자결재·업무·메신저·오늘 일정·알림·오늘 회의·프로젝트 진행 위젯이 격자로 배치된 화면', caption: '대시보드 · 직원별로 배치를 저장하는 11종 위젯' },
@@ -77,7 +78,9 @@ const crew = {
           ['TB_MTNG_MOM', '회의록 관리 (결재 테이블과 논리 FK)'],
           ['TB_MTNG_MOM_HIST', '회의록 수정 이력'],
           ['TB_VIDEO_CONF', '화상회의 관리'],
+          ['TB_VIDEO_PTCPT_LOG', '화상회의 참여 이력'],
           ['TB_VIDEO_RCRDG', '화상회의 녹취록'],
+          ['TB_VIDEO_CHAT_LOG', '화상회의 대화 로그'],
         ] },
         { t: 'fold', title: '설계 산출물 더 보기', sub: '시퀀스 다이어그램 · 화면 정의서 · 요구사항 정의서 · 용어 사전 · API 명세', blocks: [
           { t: 'gallery', items: [
@@ -149,13 +152,13 @@ if (user == null) throw new CustomException(ErrorCode.USER_NOT_FOUND);
       .stream()
       .content()
       .delayElements(Duration.ofMillis(20));
-  return origin
+return origin
       .takeUntil(chunk -> apiSupportManager.shouldStop(requestId))
       .onErrorResume(ex -> {
           log.warn("Stream aborted: {}", ex.getMessage());
           return Flux.empty(); })
       .doFinally(signalType -> apiSupportManager.clear(requestId));
-  // LLM 응답을 SSE로 스트리밍하고, 중단 요청 시 안전하게 종료` },
+// LLM 응답을 SSE로 스트리밍하고, 중단 요청 시 안전하게 종료` },
         ] },
         { t: 'fold', title: '이벤트 기반 연동', sub: 'AFTER_COMMIT으로 채팅방 자동 생성 · 참여자 동기화 · 실시간 알림', blocks: [
           { t: 'bullets', items: [
@@ -165,41 +168,41 @@ if (user == null) throw new CustomException(ErrorCode.USER_NOT_FOUND);
             '같은 방식으로 SSE 실시간 알림을 만들었고, 알림 리스너는 <code>@Async</code>를 더해 커밋 후 별도 스레드에서 처리합니다.',
           ] },
           { t: 'code', file: 'MessengerEventListener.java', code: `@Slf4j
-  @Component
-  @RequiredArgsConstructor
-  public class MessengerEventListener {
+@Component
+@RequiredArgsConstructor
+public class MessengerEventListener {
 
-      private final MsngrService msngrService;
-      private final ProjectService projectService;
+    private final MsngrService msngrService;
+    private final ProjectService projectService;
 
-      @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
-      public void handleProjectCreated(ProjectCreatedEvent event) {
-          try {
-              Long chtrmId = msngrService.createProjectChtrm(
-                  event.getProjId(),
-                  event.getProjNm(),
-                  event.getCrtrId(),
-                  event.getEmpIds()
-              );
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    public void handleProjectCreated(ProjectCreatedEvent event) {
+        try {
+            Long chtrmId = msngrService.createProjectChtrm(
+                event.getProjId(),
+                event.getProjNm(),
+                event.getCrtrId(),
+                event.getEmpIds()
+            );
 
-              projectService.updateProjectChtrmId(
-                  event.getProjId(),
-                  chtrmId
-              );
+            projectService.updateProjectChtrmId(
+                event.getProjId(),
+                chtrmId
+            );
 
-          } catch (Exception e) {
-              log.error(
-                  "프로젝트 메신저 채팅방 자동 생성 실패. projId={}, projNm={}",
-                  event.getProjId(),
-                  event.getProjNm(),
-                  e
-              );
-          }
-      }
+        } catch (Exception e) {
+            log.error(
+                "프로젝트 메신저 채팅방 자동 생성 실패. projId={}, projNm={}",
+                event.getProjId(),
+                event.getProjNm(),
+                e
+            );
+        }
+    }
 
-      // (생략) handleProjectMembersAdded · handleProjectMemberRemoved
-      // 참여자 추가·제외도 AFTER_COMMIT 이후 채팅방 참여자에 반영
-  }` },
+    // (생략) handleProjectMembersAdded · handleProjectMemberRemoved
+    // 참여자 추가·제외도 AFTER_COMMIT 이후 채팅방 참여자에 반영
+}` },
         ] },
         { t: 'fold', title: 'WebSocket 인증', sub: 'HTTP 보안 필터가 닿지 않는 STOMP 연결에 별도 인증 흐름 설계', blocks: [
           { t: 'bullets', items: [
@@ -233,9 +236,9 @@ public Message<?> preSend(Message<?> message, MessageChannel channel) {
             { title: '역할별 기본 레이아웃을 코드로 관리', html: '처음 접속한 사용자의 기본 배치를 DB가 아닌 Java 코드에서 역할별로 정의해, 초기 데이터 없이도 역할에 맞는 위젯이 만들어집니다.' },
           ] },
         ] },
-        { t: 'fold', title: '화면 ↔ 코드 · 회의실 중복 예약 차단', sub: 'Client → Controller → Service → Mapper → DB', blocks: [
+        { t: 'fold', title: '화면 ↔ 코드 · 회의실 중복 예약 검사', sub: 'Client → Controller → Service → Mapper → DB', blocks: [
           { t: 'bullets', items: [
-            '같은 회의실의 같은 시간대 예약을 쿼리 단계에서 막습니다.',
+            '저장하기 전에 같은 회의실·같은 시간대에 겹치는 예약이 있는지 쿼리로 검사합니다.',
             '<code>BEGIN_DT &lt; 요청종료 AND END_DT &gt; 요청시작</code>으로 구간 겹침을 판정하되 등호를 빼서 9~10시, 10~11시처럼 맞붙는 예약은 허용하고, 수정할 때는 본인 예약을 제외합니다.',
             '겹치면 INSERT 없이 바로 예외를 돌려 화면에 안내합니다.',
           ] },
@@ -285,15 +288,15 @@ public Message<?> preSend(Message<?> message, MessageChannel channel) {
     {
       id: 'case-03', stage: 'dv', stageText: '개발 단계 문제', collapsed: true, short: '회의 종료 API 타임아웃',
       title: '화상회의를 끝내면 회의 종료 API가 타임아웃됐다',
-      cause: 'Whisper STT, LLM 회의록, 결재 기안 생성이 DB 트랜잭션 안에서 동기로 실행되고 있었습니다.',
+      cause: '회의 종료 처리 안에서 LLM 회의록 생성을 동기로 기다리고 있었습니다.',
       fix: '<code>MeetingEndedEvent</code>를 발행하고 <code>@TransactionalEventListener(AFTER_COMMIT)</code>와 <code>@Async</code>로 커밋 이후 비동기 처리했습니다.',
-      result: '회의 종료와 후속 자동화가 서로 영향을 주지 않음',
+      result: '회의 종료 응답이 AI 회의록 생성을 기다리지 않고, 생성이 실패해도 회의 종료는 유지됨',
     },
   ],
   retro: [
     '<b>배운 점</b> — 화상회의(LiveKit)를 중심으로 설계했다가, 오프라인 회의는 회의록·결재를 쓸 수 없다는 걸 구현 뒤에야 알았습니다. 기술이 아니라 <b>"회의"라는 실제 업무</b>를 상위 도메인으로 두고 설계해야 한다는 걸 <code>TB_MTNG</code> 재설계로 배웠습니다.',
     '<b>배운 점</b> — AA로 공통 응답·예외 규칙을 정할 때, 규칙만 적어서는 지켜지지 않았습니다. 팀원이 그대로 가져다 쓸 <b>공통 코드와 사용 예</b>를 함께 줘야 네 명의 코드가 같은 방식으로 맞춰진다는 걸 알게 됐습니다.',
-    '<b>배운 점</b> — 회의 종료 API 안에서 STT·LLM·결재 기안까지 처리하다 타임아웃이 났습니다. 오래 걸리는 외부 API 호출은 트랜잭션 밖으로 빼서, 핵심 처리와 후속 자동화를 분리해야 한다는 걸 배웠습니다.',
+    '<b>배운 점</b> — 회의 종료 API 안에서 LLM 회의록 생성까지 기다리다 타임아웃이 났습니다. 오래 걸리는 외부 API 호출은 트랜잭션 밖으로 빼서, 핵심 처리와 후속 자동화를 분리해야 한다는 걸 배웠습니다.',
     '<b>다음 과제</b> — 통합검색은 디바운싱으로 호출 수를 줄였지만, 6개 도메인을 <code>LIKE</code>로 훑는 검색 비용은 그대로입니다. 인덱스나 전문 검색 도입을 검토하고 싶습니다.',
   ],
 };
@@ -302,7 +305,7 @@ const noblack = {
   id: 'noblack',
   name: 'N°BLACK',
   badge: { type: 'live', text: '운영 중인 실서비스' },
-  meta: ['2026.09 — 11', '1인 개발 · 실제 브랜드 의뢰'],
+  meta: ['2026.09 – 12', '1인 개발 · 실제 브랜드 의뢰'],
   lead: '침구 브랜드 <b>N°BLACK</b>의 사이트입니다. 고객은 게임처럼 둘러보며 제품을 고르고, 운영자는 코드 없이 CMS로 제품·안내를 고쳐 게시합니다.',
   actions: [{ label: '배포 사이트 열기', href: 'https://oooooo.kr/', primary: true }],
   repoNote: '고객 의뢰 프로젝트라 저장소는 비공개입니다.',
@@ -315,7 +318,7 @@ const noblack = {
   stages: ['an', 'de', 'dv', 'te', 'dp'],
   glance: {
     tiles: [
-      { label: '기간', value: '2026.09 — 11', sub: '개발 3개월 · 운영 중' },
+      { label: '기간', value: '2026.09 – 12', sub: '개발 3개월 · 운영 중' },
       { label: '인원', value: '1인', sub: '대표와 1:1 협업' },
       { label: '내 역할', value: '풀스택', sub: '요구사항부터 배포까지', strong: true },
       { label: '서비스', value: 'oooooo.kr', sub: 'OCI 서버 · 자동 배포' },
@@ -433,7 +436,7 @@ const noblack = {
         { t: 'figure', src: '/assets/noblack-diagrams/deployment.png', w: 1656, h: 768, alt: 'Pull Request와 main push를 GitHub Actions가 민감 파일·프론트엔드·백엔드로 검사하고, main push가 통과하면 Docker 이미지를 GHCR에 올려 OCI에서 컨테이너를 교체하고 Caddy가 제공하는 흐름', caption: 'GitHub Actions 검사 → GHCR → OCI' },
         { t: 'bullets', items: [
           '<b>노출 최소화</b> — DB와 백엔드는 외부 포트를 열지 않고 Caddy만 웹 포트를 엽니다. DB도 마이그레이션 계정과 웹 실행 계정을 나눴습니다.',
-          '<b>작은 서버에 맞춤</b> — OCI 1GB 메모리를 DB 256MB · 백엔드 384MB(JVM 힙 220MB) · 웹 서버(Caddy) 96MB로 나눠 컨테이너마다 한도를 정했습니다.',
+          '<b>작은 서버에 맞춤</b> — OCI 1GB 메모리를 DB 256MB · 백엔드 512MB(JVM 힙 최대 220MB) · 웹 서버(Caddy) 96MB로 나눠 컨테이너마다 한도를 정했습니다.',
         ] },
       ],
     },
@@ -497,11 +500,11 @@ const noblack = {
 const cinema = {
   id: 'cinema',
   name: 'Cinema Talk',
-  meta: ['2026.02 — 2026.03', '5인 팀 · 교육과정 프로젝트'],
+  meta: ['2026.02 – 2026.03', '5인 팀 · 교육과정 프로젝트'],
   lead: '영화 정보와 커뮤니티를 한곳에 모은 서비스입니다. <b>Spring 없이 Servlet으로 MVC 구조를 만들어</b>, 프레임워크가 대신해 주던 요청 처리 흐름을 직접 다뤄 본 프로젝트입니다.',
   actions: [
     { label: 'GitHub 저장소', href: 'https://github.com/TaeSeungJeon/Cinema_Talk' },
-    { label: '내 PR 19', href: prList('TaeSeungJeon/Cinema_Talk'), title: '내가 작성한 PR' },
+    { label: '내 PR 19개', href: prList('TaeSeungJeon/Cinema_Talk'), title: '내가 작성한 PR' },
   ],
   shot: { src: '/assets/cinema.webp', w: 1078, h: 937, url: 'cinema-talk', alt: 'Cinema Talk 메인 화면', caption: '메인 화면 · 추천 영화와 커뮤니티' },
   quote: '영화 정보 · 커뮤니티 — 대덕인재개발원 풀스택 과정 팀 프로젝트',
@@ -511,7 +514,7 @@ const cinema = {
       { label: '기간', value: '2026.02 – 03', sub: '대덕인재개발원' },
       { label: '인원', value: '5인 팀', sub: '교육과정 프로젝트' },
       { label: '내 역할', value: '풀스택', sub: '추천 · 관리자 통계·영화 관리', strong: true },
-      { label: '구조', value: 'Servlet MVC', sub: '프레임워크 없이 만든 팀 구조' },
+      { label: '구조', value: 'Servlet MVC', sub: 'Spring 없이 만든 팀 구조' },
     ],
     chainLabel: '사용자 흐름',
     chain: ['회원가입', '선호 장르 설정', '영화 탐색', '상세 · 좋아요'],
@@ -556,19 +559,21 @@ const cinema = {
         ] },
         { t: 'h3', text: '팀 공통 구조 — FrontController 요청 흐름' },
         { t: 'bullets', items: [
-          '모든 <code>.do</code> 요청을 하나의 서블릿이 받아 Properties 파일에서 클래스명을 찾고, Reflection으로 인스턴스를 만들어 실행합니다.',
+          '모든 <code>.do</code> 요청을 하나의 서블릿이 받아 Properties 파일에서 <code>execute|클래스명</code> 값을 찾고, <code>|</code>로 잘라 꺼낸 클래스명으로 Reflection을 써서 인스턴스를 만들어 실행합니다.',
           '새 기능을 추가할 때 Java 코드를 고치지 않고 properties 파일에 한 줄만 더하면 됩니다.',
         ] },
         { t: 'code', file: 'FrontController.java', code: `public class FrontController extends HttpServlet {
   @Override
   protected void service(HttpServletRequest request,
                          HttpServletResponse response) {
-    String command = RequestURI.substring(contextPath.length());
-    String value = prop.getProperty(command);
-    // 리플렉션으로 Action 생성 후 실행
-    Class<?> url = Class.forName(url_2);
-    action = (Action) url.getDeclaredConstructor().newInstance();
-    forward = action.execute(request, response);
+    String command = request.getRequestURI().substring(request.getContextPath().length());
+    String value = prop.getProperty(command);   // "execute|Controller.Movie.Recommend.MovieRecController"
+    StringTokenizer st = new StringTokenizer(value, "|");
+    st.nextToken();                              // "execute" 구분자는 건너뜀
+    String className = st.nextToken();           // 실행할 Action 클래스 이름
+    // 리플렉션으로 Action 생성 후 실행 (예외 처리 생략)
+    Action action = (Action) Class.forName(className).getDeclaredConstructor().newInstance();
+    ActionForward forward = action.execute(request, response);
     if (forward.isRedirect()) {
         response.sendRedirect(forward.getPath());
     } else {
@@ -591,13 +596,13 @@ const cinema = {
         ] },
         { t: 'fold', title: 'URL 명세 · 구현 화면', sub: '.do 방식 URL 7개 · 구현 화면 4장', blocks: [
           { t: 'table', head: ['Method', 'Endpoint', '설명'], rows: [
-            ['GET', '<code>/movieRec.do</code>', '영화 추천 목록 조회'],
+            ['GET', '<code>/movieRecommend.do</code>', '영화 추천 목록 조회'],
             ['GET', '<code>/movieDetail.do?movieId={id}</code>', '영화 상세 조회'],
-            ['POST', '<code>/loginOk.do</code>', '로그인 처리'],
-            ['POST', '<code>/registerOk.do</code>', '회원가입'],
+            ['POST', '<code>/memberLoginOk.do</code>', '로그인 처리'],
+            ['POST', '<code>/memberRegisterOk.do</code>', '회원가입'],
             ['POST', '<code>/boardOk.do</code>', '게시글 등록'],
-            ['GET', '<code>/boardList.do</code>', '게시글 목록 조회'],
-            ['POST', '<code>/pwdFindOk.do</code>', '임시 비밀번호 발급'],
+            ['GET', '<code>/freeBoard.do</code>', '게시글 목록 조회'],
+            ['POST', '<code>/memberPwdFindOk.do</code>', '임시 비밀번호 발급'],
           ] },
           { t: 'gallery', items: [
             { src: '/assets/portfolio-content/cinema-home.webp', w: 1078, h: 699, alt: 'Cinema Talk 홈 화면. 위쪽은 추천 영화 3편을 넘겨 보는 큰 배너(파묘), 아래쪽은 포스터를 좌우로 넘겨 보는 현재 상영작 목록', caption: '홈 · 추천 영화 배너와 현재 상영작' },
@@ -609,12 +614,12 @@ const cinema = {
       ],
     },
     {
-      id: 'build', stage: 'dv', title: '프레임워크 없는 구조 위에서 추천을 만들었습니다',
+      id: 'build', stage: 'dv', title: 'Spring 없는 구조 위에서 추천을 만들었습니다',
       blocks: [
         { t: 'h3', text: '선호 장르 기반 추천' },
         { t: 'feats', items: [
           { title: '선호 장르 추천', html: '로그인 여부와 선호 장르 설정 여부로 3단계 분기합니다. 선호 장르가 있으면 해당 장르 영화를 <code>DBMS_RANDOM</code>으로 섞어 매번 다른 결과를 보여줍니다.' },
-          { title: '인기 영화 추천', html: '평점 20% + 회원 추천수 80% 가중치로 점수를 매겨 상위 60개를 고른 뒤 섞어, 인기 편향 없이 다양한 영화를 노출합니다.' },
+          { title: '인기 영화 추천', html: '평점 20% + 회원 추천수 80% 가중치로 점수를 매기고, 상위 60개를 섞어 그 안에서 매번 다른 조합을 노출합니다.' },
           { title: '장르별 섹션', html: '장르별 인기 상위 100개 중 20개를 고르고 <code>ROW_NUMBER() OVER (PARTITION BY movieId)</code>로 중복을 없앤 뒤, <code>LinkedHashMap</code>으로 장르 순서를 지켜 묶습니다.' },
         ] },
         { t: 'h3', text: '관리자 통계와 영화 관리' },
@@ -629,18 +634,30 @@ const cinema = {
             '<code>movieCard.jsp</code>를 <code>jsp:include</code>로 분리해 카드를 재사용했고, 마우스를 올리면 카드가 뒤집히며 장르별 색상 pill이 붙습니다.',
           ] },
           { t: 'figure', src: '/assets/portfolio-content/cinema-code-screen.webp', w: 1077, h: 289, alt: '추천 목록에서 카드 하나가 뒤집혀 영화 정보가 보이는 화면', caption: '카드 뒤집기 · 마우스를 올리면 영화 정보 표시' },
-          { t: 'code', file: 'list.jsp', code: `<%-- 카드 0.5초 호버 시 3D flip --%>
-.card-inner {
+          { t: 'code', file: 'movieCard.jsp · 카드 CSS와 장르 pill', code: `<%-- is-flipped 클래스가 붙으면 카드를 3D로 뒤집기 --%>
+.movie-card .card-inner {
   transition: transform .65s cubic-bezier(.2,.8,.2,1);
   transform-style: preserve-3d;
 }
 .movie-card.is-flipped .card-inner { transform: rotateY(180deg); }
-.card-face.back { transform: rotateY(180deg); }
+.movie-card .back { transform: rotateY(180deg); }
 <%-- 장르별 동적 pill 색상 매핑 --%>
 <c:forEach var="genre" items="\${fn:split(movie.genreName, ',')}">
   <c:set var="g" value="\${fn:trim(genre)}" />
   <span class="pill genre-\${fn:replace(g,' ','-')}">\${g}</span>
 </c:forEach>` },
+          { t: 'code', file: 'movieRecList.jsp · 0.5초 호버 타이머', code: `// 카드에 0.5초 머무르면 뒤집고, 그 전에 벗어나면 취소
+const timers = new WeakMap();
+document.querySelectorAll("[data-card]").forEach(card => {
+  card.addEventListener("mouseenter", () => {
+    const timer = setTimeout(() => card.classList.add("is-flipped"), 500);
+    timers.set(card, timer);
+  });
+  card.addEventListener("mouseleave", () => {
+    clearTimeout(timers.get(card));
+    card.classList.remove("is-flipped");
+  });
+});` },
         ] },
       ],
     },
@@ -648,7 +665,7 @@ const cinema = {
       id: 'test', stage: 'te', title: '가입부터 추천·좋아요까지 이어지는 흐름을 확인했습니다',
       blocks: [
         { t: 'scenario', items: [
-          { title: '회원가입', desc: '아이디 중복 확인과 BCrypt 암호화를 서버에서 처리합니다.', img: { src: '/assets/portfolio-content/cinema-step-1.webp', w: 787, h: 621, alt: '회원가입 화면' } },
+          { title: '회원가입', desc: '아이디 중복 확인과 비밀번호 BCrypt 해시를 서버에서 처리합니다.', img: { src: '/assets/portfolio-content/cinema-step-1.webp', w: 787, h: 621, alt: '회원가입 화면' } },
           { title: '선호 장르 설정', desc: '가입 직후 장르를 고르면 MEMBER_GENRE에 저장되어 추천의 기준이 됩니다.', img: { src: '/assets/portfolio-content/cinema-step-2.webp', w: 750, h: 599, alt: '선호 장르 설정 화면' } },
           { title: '영화 탐색', desc: '추천 목록에서 카드를 뒤집어 미리 본 뒤 상세로 들어갑니다.', img: { src: '/assets/portfolio-content/cinema-step-3.webp', w: 408, h: 443, alt: '영화 탐색 화면' } },
           { title: '영화 상세', desc: '출연진·감독과 줄거리를 보고, 좋아요를 누르면 MEMBER_MOVIE_RECOMMEND에 이력이 남습니다.', img: { src: '/assets/portfolio-content/cinema-step-4.webp', w: 879, h: 746, alt: '영화 상세 화면' } },
@@ -658,7 +675,7 @@ const cinema = {
   ],
   cases: [],
   retro: [
-    '<b>배운 점</b> — 프레임워크 없이 요청이 FrontController → Action → Service → DAO로 흐르는 과정을 직접 따라가 보며, 이후 Spring의 DispatcherServlet·핸들러 매핑이 무엇을 대신해 주는지 이해하고 쓰게 됐습니다.',
+    '<b>배운 점</b> — Spring 없이 요청이 FrontController → Action → Service → DAO로 흐르는 과정을 직접 따라가 보며, 이후 Spring의 DispatcherServlet·핸들러 매핑이 무엇을 대신해 주는지 이해하고 쓰게 됐습니다.',
   ],
 };
 

@@ -119,7 +119,7 @@ export const troubles = [
   { project: 'MyCrewSoft', stage: 'de', stageText: '설계 단계 문제', title: '화상회의 중심으로 설계해, 오프라인 회의는 회의록·결재를 쓸 수 없었다', summary: "'회의' 상위 도메인이 빠진 것이 원인 → <code>TB_MTNG</code>를 신설해 <b>온라인·오프라인·혼합 회의를 하나의 흐름으로 통합</b>", href: '#project/crew/case-01' },
   { project: 'MyCrewSoft', stage: 'dv', stageText: '개발 단계 문제', title: '화상회의를 끝내면 회의 종료 API가 타임아웃됐다', summary: '회의 종료 처리 안에서 LLM 회의록 생성을 동기로 기다린 것이 원인 → <code>AFTER_COMMIT</code> + <code>@Async</code>로 <b>종료 처리와 후속 자동화 분리</b>', href: '#project/crew/case-03' },
   { project: 'MyCrewSoft', stage: 'te', stageText: '테스트 중 발견', title: '검색어 한 단어에 대형 검색 쿼리가 10번 넘게 실행됐다', summary: '자모마다 API를 호출한 것이 원인 → 250ms 디바운싱으로 <b>API 호출 80% 이상 감소</b> (Network 탭 실측)', href: '#project/crew/case-02' },
-  { project: 'N°BLACK', stage: 'dp', stageText: '운영 중 발견', title: '성능 점수는 92점인데 홈 첫 화면에서만 5.8MB를 받고 있었다', summary: '쓰지 않는 방 이미지와 폰트 전체를 미리 받은 것이 원인 → 지연 로딩·폰트 분할·이미지 최적화로 <b>지연 프리로드 제외 기준 66% 감소, 모바일 92 → 95점</b>', href: '#project/noblack/case-03' },
+  { project: 'N°BLACK', stage: 'dp', stageText: '운영 중 발견', title: '성능 점수는 92점인데 홈 첫 화면에서만 약 6MB를 받고 있었다', summary: '쓰지 않는 방 이미지와 폰트 전체를 미리 받은 것이 원인 → 지연 로딩·폰트 분할·이미지 최적화로 <b>지연 프리로드 제외 기준 66% 감소, 모바일 92 → 95점</b>', href: '#project/noblack/case-03' },
 ];
 
 // 기술: 로고 파일 이름(public/assets/tech/<이름>.svg), 표시 이름. 로고가 없으면 이름만 씁니다.

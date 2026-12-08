@@ -514,7 +514,7 @@ def update(doc, w, noblack_image):
     w.text(page, 432, 316.5, "요구사항 분석·설계부터 구현·테스트까지 서비스의 전 과정을 경험했습니다.", 19.5, MUTED, max_width=936)
     w.text(page, 432, 349.5, "4인 팀의 AA로 협업 가이드를 작성해 공통 응답·예외 처리·Git 규칙을 정했습니다.", 19.5, MUTED, max_width=936)
     # Same four as the web home: two measured improvements, two roles.
-    w.text(page, 432, 393, "검색 API 호출 80% 감소 · 첫 화면 전송량 66% 감소 · 4인 팀 AA · 의뢰부터 운영까지 1인 개발",
+    w.text(page, 432, 393, "검색 API 호출 80% 감소 · 초기 전송량 66% 감소 · 4인 팀 AA · 의뢰부터 운영까지 1인 개발",
            21, INK, "semi", 936)
 
     # 07/08: correct text only; the diagrams are untouched.
@@ -662,16 +662,16 @@ def update(doc, w, noblack_image):
 
     w.runs(page, solution["bbox"][2], solution["spans"][0]["origin"][1],
            [(" · ", MUTED, "body"), ("배치 규칙 정리", INK, "bold")], 12, 1351.5 - solution["bbox"][2])
-    w.text(page, 749.25, 363, "점수는 92점이었지만 홈 첫 화면에서만 5.8MB를 받고 있어, 필요한 것만 먼저 받도록 바꿨다",
+    w.text(page, 749.25, 363, "점수는 92점이었지만 홈 첫 화면에서만 약 6MB를 받고 있어, 필요한 것만 먼저 받도록 바꿨다",
            15.75, INK, "display", 1350 - 749.25, spacing=-0.22)
     for i, text in enumerate(["홈에서 쓰지 않는 MY ROOM 방 이미지(PNG 1.9MB)와 Galmuri 폰트",
-                              "전체(493KB)를 받았고, 로고·배경·캐릭터 이미지도 표시 크기보다 컸습니다.",
+                              "전체(약 500KB)를 받았고, 로고·배경·캐릭터도 표시 크기보다 컸습니다.",
                               "외부 CDN에서 불러온 Pretendard가 첫 표시를 약 750ms 늦췄습니다."]):
         w.text(page, 749.25, 405.75 + 18 * i, text, 12, MUTED, max_width=360)
     baseline = 484.5
     for label, first, rest in [
         ("필요할 때 받기", "MY ROOM 이미지는 홈 게임이 다 그려진 뒤 미리", "받고, 바로 MY ROOM에 들어가면 그때 받음"),
-        ("폰트 나누기", "자주 쓰는 글자(48KB)만 먼저 받고, 드문 글자가 나오면", "원본을 받아 같은 글꼴로 그림"),
+        ("폰트 나누기", "자주 쓰는 글자(약 50KB)만 먼저 받고, 드문 글자가", "나오면 원본을 받아 같은 글꼴로 그림"),
         ("이미지 크기 맞추기", "로고는 WebP(12KB)로, 캐릭터 시트는", "768×512로, 홈 배경은 거의 무손실 WebP로 줄임"),
         ("외부 연결 없애기", "Pretendard를 사이트 CSS에 합쳐 외부 연결을 없앰", None),
         ("직접 정한 기준", "픽셀아트가 뭉개지지 않도록, 줄인 이미지는 전후", "화면을 4배로 확대해 픽셀 경계가 유지되는지 확인"),
@@ -691,7 +691,7 @@ def update(doc, w, noblack_image):
         [("점수 대신 전송 목록을 보고 원인을 찾았습니다.", MUTED, "body")],
     ]):
         w.runs(page, 1125, lesson + 16.5 * (i + 1), parts, 11.25, 225)
-    w.text(page, result_x, 724.5, "홈 첫 화면 5.8MB → 2.0MB(66% 감소), PageSpeed 모바일 92 → 95점 · 데스크톱 96 → 99점",
+    w.text(page, result_x, 724.5, "전체 42.5% 감소, 지연 프리로드 제외 시 약 66% 감소, PageSpeed 모바일 92 → 95점 · 데스크톱 96 → 99점",
            12, 0xE9E2D2, max_width=bar.x1 - 12 - result_x)
 
     # 28: replace only lettering over the existing dark gradient.
@@ -781,7 +781,7 @@ def verify(doc):
     assert doc.metadata["title"] == "한재훈 포트폴리오"
     compact = lambda s: re.sub(r"\s+", "", s)
     all_text = compact("\n".join(page.get_text() for page in doc))
-    for phrase in ["검색 API 호출 80% 감소 · 첫 화면 전송량 66% 감소 · 4인 팀 AA · 의뢰부터 운영까지 1인 개발",
+    for phrase in ["검색 API 호출 80% 감소 · 초기 전송량 66% 감소 · 4인 팀 AA · 의뢰부터 운영까지 1인 개발",
                    "4인 팀의 AA로 협업 가이드를 작성해 공통 응답·예외 처리·Git 규칙을 정했습니다.",
                    "Redmine", "1:N 관계",
                    "widgets/attendance", "/api/reservation/{rsrvId}", "DELETE",
@@ -793,7 +793,7 @@ def verify(doc):
                    "HAN JAE HUN", "Bootstrap", "팩토리 메서드", "10개 이상 도메인", "API 명세 (양식)",
                    "자모음 합성", "물리적으로 차단", "80% 이상 절감", "384MB", "DB 쿼리 레벨에서 차단",
                    "MVC 패턴 직접 구현", "TMDB API 배치 수집", "내부 동작 원리를 직접 구현",
-                   "PR 136개", "자동화 검증 941개", "협업 가이드 19장", "19장의 협업 가이드", "2026.09 – 2026.11", "과부하를 유발함"]:
+                   "PR 136개", "자동화 검증 941개", "협업 가이드 19장", "19장의 협업 가이드", "2026.09 – 2026.11", "과부하를 유발함", "첫 화면 전송량"]:
         assert compact(phrase) not in all_text, f"Outdated PDF text remains: {phrase}"
     verify_review_fixes(doc, compact)
     noblack = compact(doc[25].get_text())
@@ -802,12 +802,13 @@ def verify(doc):
     assert len(solution) == 1 and len(addition) == 1, "Case 01 needs one fix line and one added fix"
     assert abs(addition[0]["bbox"][0] - solution[0]["bbox"][2]) < 0.5, "The added fix must continue the case 01 line"
     assert abs(addition[0]["spans"][0]["origin"][1] - solution[0]["spans"][0]["origin"][1]) < 0.01
-    for phrase in ["점수는 92점이었지만 홈 첫 화면에서만 5.8MB를 받고 있어, 필요한 것만 먼저 받도록 바꿨다",
+    for phrase in ["점수는 92점이었지만 홈 첫 화면에서만 약 6MB를 받고 있어, 필요한 것만 먼저 받도록 바꿨다",
                    "외부 연결 없애기", "측정 도구가 무엇을 재는지",
-                   "5.8MB → 2.0MB(66% 감소), PageSpeed 모바일 92 → 95점 · 데스크톱 96 → 99점"]:
+                   "전체 42.5% 감소, 지연 프리로드 제외 시 약 66% 감소, PageSpeed 모바일 92 → 95점 · 데스크톱 96 → 99점",
+                   "전체(약 500KB)", "자주 쓰는 글자(약 50KB)"]:
         assert compact(phrase) in noblack, f"Expected page 26 text missing: {phrase}"
     for phrase in ["대표가 관리자 화면을 어려워해", "3단계 등록", "MY ROOM 자리", "관리자 화면의 사용자는", "운영 제품 9개",
-                   "2026.12.07"]:
+                   "2026.12.07", "5.8MB", "493KB", "48KB"]:
         assert compact(phrase) not in noblack, f"Outdated page 26 text remains: {phrase}"
     for number in [1, 3, 6, 8, 10, 13, 14, 15, 18, 19, 24, 25, 26, 27, 28]:
         added = [span for span in doc[number - 1].get_texttrace()

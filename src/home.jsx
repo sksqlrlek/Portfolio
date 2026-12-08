@@ -21,7 +21,9 @@ function Hero() {
               </div>
             </div>
             <p className="headline">{hero.headline[0]}<br /><em>{hero.headline[1]}</em> {hero.headline[2]}</p>
-            <Rich as="p" className="intro" html={hero.intro} />
+            <div className="intro">
+              {hero.intro.map((paragraph) => <Rich as="p" key={paragraph} html={paragraph} />)}
+            </div>
             <ul className="hero-metrics" aria-label="프로젝트별 주요 경험">
               {hero.metrics.map((item) => <li key={item.label}><a href={item.href}><strong>{item.value}</strong><span>{item.label}</span></a></li>)}
             </ul>
@@ -209,7 +211,7 @@ function Career() {
             {certs.map((c) => (
               <li key={c.name}>
                 <span className="d">{c.date}</span>
-                <b>{c.name}<span className={c.result === '최종합격' ? 'pass' : 'part'}>{c.result}</span></b>
+                <b>{c.name}<span className={c.result === '취득' ? 'pass' : 'part'}>{c.result}</span></b>
                 <span className="by">{c.by}</span>
               </li>
             ))}

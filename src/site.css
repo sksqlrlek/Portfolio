@@ -115,6 +115,7 @@ section[id], article[id] { scroll-margin-top: var(--anchor); }
 .headline { margin-top: 28px; font-size: clamp(22px, 2.3vw, 30px); font-weight: 800; letter-spacing: -.035em; line-height: 1.45; }
 .headline em { font-style: normal; color: var(--coral-ink); }
 .intro { margin-top: 14px; color: var(--muted); font-size: 16.5px; line-height: 1.8; max-width: 36em; }
+.intro p + p { margin-top: 12px; }
 .intro b { color: var(--ink2); font-weight: 700; }
 .hero-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .hero-metrics a { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; border-radius: 4px; }

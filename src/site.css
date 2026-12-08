@@ -124,10 +124,13 @@ section[id], article[id] { scroll-margin-top: var(--anchor); }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .proof-label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; font-weight: 700; color: var(--ink2); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .proof-label span { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--muted); }
-.proofs a { display: grid; grid-template-columns: 44px 1fr 20px; gap: 14px; align-items: start; padding: 16px 6px 16px 0; border-bottom: 1px solid var(--line); transition: background .15s; }
-.proofs a:hover { background: rgba(255, 255, 255, .6); }
+.proofs li { border-bottom: 1px solid var(--line); }
 /* 마지막 항목의 선은 바로 아래 전체 구분선(.hero-bar)이 대신합니다 */
-.proofs li:last-child a { border-bottom: 0; }
+.proofs li:last-child { border-bottom: 0; }
+/* 호버 배경이 아이콘에 붙지 않도록 양옆을 12px 넓히고 같은 만큼 안쪽 여백을 줍니다.
+   평소 아이콘 위치와 구분선은 위 제목 줄과 그대로 맞습니다. */
+.proofs a { display: grid; grid-template-columns: 44px 1fr 20px; gap: 14px; align-items: start; padding: 16px 12px; margin: 0 -12px; border-radius: 12px; transition: background .15s; }
+.proofs a:hover { background: rgba(255, 255, 255, .6); }
 .proofs .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--w); color: var(--ci); }
 .pf-body { display: flex; flex-direction: column; min-width: 0; }
 .pf-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 16.5px; font-weight: 800; letter-spacing: -.025em; }
@@ -489,7 +492,7 @@ a.browser:hover { transform: translateY(-3px); }
   /* 첫 줄은 '프로젝트 살펴보기', 둘째 줄은 PDF·GitHub를 반씩 나눠 한 버튼만 따로 떨어지지 않게 */
   .cta .btn { flex: 1 1 0; }
   .cta .btn-dark { flex-basis: 100%; }
-  .proofs a { grid-template-columns: 36px 1fr 16px; gap: 12px; padding: 12px 4px 12px 0; }
+  .proofs a { grid-template-columns: 36px 1fr 16px; gap: 12px; padding: 12px 10px; margin: 0 -10px; }
   .proofs .ic { width: 36px; height: 36px; border-radius: 10px; }
   .proofs .ic svg { width: 18px; height: 18px; }
   .pf-title { font-size: 15.5px; }

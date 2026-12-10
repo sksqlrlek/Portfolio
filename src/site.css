@@ -335,12 +335,13 @@ a.browser:hover { transform: translateY(-3px); }
 .code code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; }
 .c-key { color: #F29A8E; } .c-type { color: #E8BD55; } .c-str { color: #A8DCBC; } .c-anno { color: #B9AEF2; } .c-com { color: #9C9384; }
 .d-fold { margin-top: 24px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-.d-fold summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 20px; cursor: pointer; }
+/* 제목 줄은 버튼처럼 눌러 여닫으므로 글자 선택을 막습니다. 누를 때 문자 커서가 '펼치기' 앞에 생기지 않습니다. */
+.d-fold summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 20px; cursor: pointer; -webkit-user-select: none; user-select: none; }
 .d-fold summary::-webkit-details-marker { display: none; }
 .d-fold summary b { display: block; font-size: 16.5px; }
 .d-fold summary small { display: block; font-size: 13.5px; color: var(--muted); }
 .fold-state::after { content: '펼치기'; display: inline-block; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
-.d-fold[open] .fold-state::after, .more-cases[open] > summary .fold-state::after { content: '접기'; background: var(--ink); color: #fff; border-color: var(--ink); }
+.d-fold[open] .fold-state::after { content: '접기'; background: var(--ink); color: #fff; border-color: var(--ink); }
 .d-fold-body { padding: 0 20px 20px; border-top: 1px solid var(--line2); }
 .d-reqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
 .d-reqs li { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--c); }
@@ -429,10 +430,11 @@ a.browser:hover { transform: translateY(-3px); }
 .res b { font-size: 15.5px; }
 .res small { font-size: 13px; }
 .case-fig { margin-top: 14px; max-width: 420px; }
-.more-cases { margin-top: 18px; }
-/* 펼칠 수 있다는 것이 보이도록 위 접기 상자(.d-fold)와 같은 모양으로 둡니다. */
-.more-cases > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink2); }
-.more-cases > summary::-webkit-details-marker { display: none; }
+/* 접기 상자(.d-fold)를 그대로 쓰고, 펼친 사례는 상자 안에 이어서 보여 줍니다.
+   상자 안에서는 사례 카드의 테두리와 바깥 여백을 빼 카드가 겹쳐 보이지 않게 합니다. */
+.more-cases { margin-top: 20px; }
+.more-cases .case { margin-top: 0; padding: 20px 0 0; border: 0; border-radius: 0; background: none; }
+.more-cases .case + .case { margin-top: 20px; border-top: 1px solid var(--line2); }
 .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 80px; }
 .pn a { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .15s; }
 .pn a:hover { border-color: var(--ink); }

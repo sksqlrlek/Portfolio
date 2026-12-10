@@ -506,7 +506,7 @@ const cinema = {
     { label: 'GitHub 저장소', href: 'https://github.com/TaeSeungJeon/Cinema_Talk' },
     { label: '내 PR 19개', href: prList('TaeSeungJeon/Cinema_Talk'), title: '내가 작성한 PR' },
   ],
-  shot: { src: '/assets/cinema.webp', w: 1078, h: 937, url: 'cinema-talk', alt: 'Cinema Talk 메인 화면', caption: '메인 화면 · 추천 영화와 커뮤니티' },
+  shot: { src: '/assets/cinema.webp', w: 1074, h: 937, url: 'cinema-talk', alt: 'Cinema Talk 메인 화면', caption: '메인 화면 · 추천 영화와 커뮤니티' },
   quote: '영화 정보 · 커뮤니티 — 대덕인재개발원 풀스택 과정 팀 프로젝트',
   stages: ['an', 'de', 'dv', 'te'],
   glance: {

@@ -126,7 +126,7 @@ section[id], article[id] { scroll-margin-top: var(--anchor); }
 .proof-label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; font-weight: 700; color: var(--ink2); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .proof-label span { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--muted); }
 .proofs li { border-bottom: 1px solid var(--line); }
-/* 마지막 항목의 선은 바로 아래 전체 구분선(.hero-bar)이 대신합니다 */
+/* 마지막 항목의 선은 아래 전체 구분선(.hero-bar)이 대신합니다 */
 .proofs li:last-child { border-bottom: 0; }
 /* 호버 배경이 아이콘에 붙지 않도록 양옆을 12px 넓히고 같은 만큼 안쪽 여백을 줍니다.
    평소 아이콘 위치와 구분선은 위 제목 줄과 그대로 맞습니다. */
@@ -141,7 +141,9 @@ section[id], article[id] { scroll-margin-top: var(--anchor); }
 .pf-project::before { content: '→ '; color: var(--ci); }
 .proofs .go { align-self: center; color: #B5AA99; font-weight: 700; transition: transform .15s, color .15s; }
 .proofs a:hover .go { color: var(--ink); transform: translateX(3px); }
-.hero-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 0; padding: 18px 0 22px; border-top: 1px solid var(--line); }
+/* 두 열일 때는 왼쪽 소개 열이 더 길어 버튼이 구분선에 바로 닿으므로 위에 간격을 둡니다.
+   한 열(1000px 이하)에서는 근거 목록 바로 아래에 붙여, 목록의 마지막 선을 대신하게 합니다. */
+.hero-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding: 18px 0 22px; border-top: 1px solid var(--line); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; color: var(--muted); }
 .legend li { display: inline-flex; align-items: center; gap: 7px; }
 .legend li::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
@@ -262,7 +264,7 @@ a.browser:hover { transform: translateY(-3px); }
 .d-stages { margin-top: 0; padding-bottom: 8px; gap: 4px 10px; font-size: 12.5px; }
 .d-stages ul { gap: 4px 10px; }
 .d-stages li::before { width: 8px; height: 8px; }
-.d-quote { margin-top: 6px; font-size: 16px; font-weight: 700; color: var(--muted); letter-spacing: -.02em; }
+.d-quote { margin-top: 6px; font-size: 16px; font-weight: 700; color: var(--muted); letter-spacing: -.02em; text-wrap: balance; }
 .d-lead { margin-top: 14px; font-size: 18px; line-height: 1.75; color: var(--ink2); }
 .d-lead b { color: var(--ink); background: linear-gradient(transparent 62%, rgba(238, 133, 121, .35) 62%); }
 .d-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 22px; }
@@ -338,12 +340,12 @@ a.browser:hover { transform: translateY(-3px); }
 .d-fold summary b { display: block; font-size: 16.5px; }
 .d-fold summary small { display: block; font-size: 13.5px; color: var(--muted); }
 .fold-state::after { content: '펼치기'; display: inline-block; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
-.d-fold[open] .fold-state::after { content: '접기'; background: var(--ink); color: #fff; border-color: var(--ink); }
+.d-fold[open] .fold-state::after, .more-cases[open] > summary .fold-state::after { content: '접기'; background: var(--ink); color: #fff; border-color: var(--ink); }
 .d-fold-body { padding: 0 20px 20px; border-top: 1px solid var(--line2); }
 .d-reqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
 .d-reqs li { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--c); }
 .d-reqs .tag { font-size: 12.5px; font-weight: 800; color: var(--ci); }
-.d-reqs b { font-size: 16.5px; letter-spacing: -.03em; }
+.d-reqs b { font-size: 16.5px; letter-spacing: -.03em; text-wrap: balance; }
 .d-reqs li > span:last-child { font-size: 14px; line-height: 1.65; color: var(--muted); }
 .d-feats { display: grid; gap: 12px; margin-top: 18px; }
 .d-feats li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 18px 20px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
@@ -428,7 +430,9 @@ a.browser:hover { transform: translateY(-3px); }
 .res small { font-size: 13px; }
 .case-fig { margin-top: 14px; max-width: 420px; }
 .more-cases { margin-top: 18px; }
-.more-cases > summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink2); }
+/* 펼칠 수 있다는 것이 보이도록 위 접기 상자(.d-fold)와 같은 모양으로 둡니다. */
+.more-cases > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink2); }
+.more-cases > summary::-webkit-details-marker { display: none; }
 .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 80px; }
 .pn a { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .15s; }
 .pn a:hover { border-color: var(--ink); }
@@ -467,6 +471,7 @@ a.browser:hover { transform: translateY(-3px); }
   .tab-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14.5px; font-weight: 700; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; }
   .tab-a[aria-current] { color: var(--ink); border-bottom-color: var(--coral); }
   .hero-in, .feat, .contact-in, .stack-top { grid-template-columns: 1fr; gap: 32px; }
+  .hero-bar { margin-top: 0; }
   .feat.rev .browser { order: 0; }
   .more { grid-template-columns: repeat(2, 1fr); }
   .mini { grid-template-columns: 1fr; }

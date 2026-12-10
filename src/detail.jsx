@@ -308,7 +308,7 @@ export function ProjectDetail({ id, anchor, onBack }) {
               {caseList.map((c) => <CaseCard key={c.id} c={c} index={p.cases.indexOf(c)} onZoom={openZoom} />)}
               {moreCases.length > 0 && (
                 <details className="more-cases">
-                  <summary>사례 {moreCases.length}개 더 보기 — {moreCases.map((c) => c.short || c.title).join(' · ')}</summary>
+                  <summary><span>사례 {moreCases.length}개 더 보기 — {moreCases.map((c) => c.short || c.title).join(' · ')}</span><span className="fold-state" aria-hidden="true" /></summary>
                   {moreCases.map((c) => <CaseCard key={c.id} c={c} index={p.cases.indexOf(c)} onZoom={openZoom} />)}
                 </details>
               )}

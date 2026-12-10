@@ -103,7 +103,7 @@ export const projects = [
     period: '2026.02 – 03',
     name: 'Cinema Talk',
     sub: '영화 커뮤니티',
-    image: { src: '/assets/cinema.webp', w: 1078, h: 937, alt: 'Cinema Talk 메인 화면', url: 'cinema-talk' },
+    image: { src: '/assets/cinema.webp', w: 1074, h: 937, alt: 'Cinema Talk 메인 화면', url: 'cinema-talk' },
     lead: 'Spring 없이 Servlet으로 만든 MVC 구조에서 개발하며 요청·데이터 흐름을 직접 익혔습니다. 선호 장르 기반 추천과 관리자 통계·영화 관리 기능을 만들었습니다.',
     stages: ['an', 'de', 'dv', 'te'],
     tech: [['java', 'Java 21'], ['', 'Servlet/JSP'], ['mybatis', 'MyBatis'], ['oracle', 'Oracle']],
